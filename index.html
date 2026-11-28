@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#14182a">
+  <title>Ojek Hujan</title>
+  <link rel="icon" href="ikon-192.png">
+  <link rel="apple-touch-icon" href="ikon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <canvas id="layar"></canvas>
+
+  <div id="hud" hidden>
+    <div class="baris">
+      <span id="hud-uang">Rp 0</span>
+      <span id="hud-waktu">3:00</span>
+      <button id="btn-suara" aria-label="Suara">Suara</button>
+      <button id="btn-jeda" aria-label="Jeda">II</button>
+    </div>
+    <div class="baris kedua">
+      <span id="hud-order">Jemput penumpang</span>
+      <span id="hud-hujan">Gerimis</span>
+    </div>
+  </div>
+  <div id="toast" hidden></div>
+
+  <div id="sentuh" hidden>
+    <div class="kiri">
+      <button data-k="ArrowLeft" aria-label="Belok kiri"><i class="segitiga kiri"></i></button>
+      <button data-k="ArrowRight" aria-label="Belok kanan"><i class="segitiga kanan"></i></button>
+    </div>
+    <div class="kanan">
+      <button data-k="ArrowDown" class="rem">REM</button>
+      <button data-k="ArrowUp" class="gas">GAS</button>
+    </div>
+  </div>
+
+  <section id="judul" class="panel">
+    <h1 id="nama-game">Ojek Hujan</h1>
+    <p class="sub">Satu shift sore. Hujan makin deras. Antar sebanyak mungkin.</p>
+    <button id="btn-main" class="besar">Main</button>
+    <p class="kecil">Laptop: panah / WASD &middot; HP: tombol di layar<br>Pelan-pelan lewat penanda kuning untuk jemput &amp; antar.<br>Pendapatan terbaik: <b id="skor-tinggi">Rp 0</b></p>
+    <footer class="brand">
+      Dibuat oleh <b>Amajing Labs</b> &middot;
+      <a id="link-masukan" href="https://forms.gle/fZAtNMCwKqhQhgpKA" target="_blank" rel="noopener">Kirim masukan</a> &middot;
+      <a id="link-saweria" href="https://saweria.co/amajinglabs" target="_blank" rel="noopener">Traktir kopi</a>
+    </footer>
+  </section>
+
+  <section id="jeda" class="panel" hidden>
+    <h2>Jeda</h2>
+    <button id="btn-lanjut" class="besar">Lanjut</button>
+  </section>
+
+  <section id="kalah" class="panel" hidden>
+    <h2>Shift selesai</h2>
+    <p class="sub">Pendapatan: <b id="skor-akhir">Rp 0</b></p>
+    <p class="kecil" id="ringkasan"></p>
+    <p class="kecil" id="rekor-baru" hidden>Rekor baru!</p>
+    <button id="btn-lagi" class="besar">Shift lagi</button>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="rng.js"></script>
+  <script src="game.js"></script>
+  <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

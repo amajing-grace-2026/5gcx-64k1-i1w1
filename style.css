@@ -1,0 +1,49 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #14182a; color: #eef1ff;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
+canvas { display: block; width: 100vw; height: 100vh; }
+
+.panel { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 14px; padding: 24px; text-align: center;
+  background: linear-gradient(180deg, rgba(20,24,42,.55), rgba(20,24,42,.92)),
+    repeating-linear-gradient(100deg, rgba(160,190,255,.10) 0 2px, transparent 2px 18px), #1b2033; }
+.panel[hidden], #hud[hidden], #sentuh[hidden], #toast[hidden] { display: none; }
+h1 { font-size: clamp(40px, 11vw, 76px); margin: 0; letter-spacing: .02em; color: #3ddc84;
+  text-shadow: 0 4px 0 #0c2f1c, 0 0 24px rgba(61,220,132,.35); }
+h2 { font-size: 34px; margin: 0; }
+.sub { font-size: 18px; margin: 0; opacity: .92; max-width: 30em; }
+.kecil { font-size: 14px; opacity: .8; margin: 0; line-height: 1.5; }
+button { font: inherit; color: #14182a; background: #ffd23f; border: 0; border-radius: 12px;
+  min-width: 44px; min-height: 44px; padding: 8px 14px; cursor: pointer; font-weight: 700; }
+button.besar { font-size: 22px; padding: 14px 44px; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+#hud { position: fixed; top: max(8px, env(safe-area-inset-top)); left: 10px; right: 10px;
+  pointer-events: none; text-shadow: 0 2px 3px rgba(0,0,0,.7); }
+#hud .baris { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; }
+#hud .kedua { font-size: 15px; font-weight: 600; margin-top: 4px; }
+#hud-uang { color: #ffd23f; }
+#hud-waktu { flex: 1; }
+#hud-order { flex: 1; }
+#hud-hujan { color: #9fc3ff; }
+#hud button { pointer-events: auto; font-size: 14px; background: rgba(255,255,255,.88); }
+#btn-suara.mati { background: rgba(255,255,255,.35); text-decoration: line-through; }
+
+#toast { position: fixed; top: 32%; left: 50%; transform: translateX(-50%); font-size: 22px; font-weight: 800;
+  background: rgba(10,14,28,.78); padding: 10px 18px; border-radius: 12px; pointer-events: none;
+  width: max-content; max-width: 90vw; text-align: center; }
+@media (max-width: 480px) { #toast { font-size: 18px; } }
+
+#sentuh { position: fixed; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex; justify-content: space-between; padding: 0 14px; pointer-events: none; }
+#sentuh .kiri, #sentuh .kanan { display: flex; gap: 12px; }
+#sentuh button { pointer-events: auto; width: 72px; height: 72px; border-radius: 50%;
+  background: rgba(255,255,255,.22); color: #fff; font-size: 16px; border: 2px solid rgba(255,255,255,.45); }
+#sentuh button.aktif { background: rgba(255,210,63,.6); }
+#sentuh .gas { width: 84px; height: 84px; background: rgba(61,220,132,.35); }
+.segitiga { display: inline-block; width: 0; height: 0; border-top: 14px solid transparent; border-bottom: 14px solid transparent; }
+.segitiga.kiri { border-right: 20px solid #fff; }
+.segitiga.kanan { border-left: 20px solid #fff; }
+
+.brand { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); font-size: 14px; opacity: .85; }
+.brand a { color: #9fd8ff; }
